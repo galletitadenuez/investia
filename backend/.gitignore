@@ -23,3 +23,4 @@ artifacts/*.joblib
 .DS_Store
 artifacts/*.joblib
 artifacts/*.pkl
+artifacts/

@@ -6,3 +6,7 @@ node_modules/
 dist/
 *.pkl
 *.joblib
+
+# Artefactos ML locales
+backend/artifacts/*.joblib
+backend/artifacts/*.pkl

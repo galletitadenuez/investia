@@ -1,4 +1,14 @@
 import { useEffect, useState } from "react";
+import {
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from "recharts";
 
 const API_URL = "http://127.0.0.1:8000";
 
@@ -137,12 +147,46 @@ export default function App() {
           </form>
 
           {simResult && (
-            <div className="space-y-2 text-sm">
-              <div className="flex flex-wrap gap-6 pt-2">
+            <div className="space-y-4 pt-2">
+              <div className="flex flex-wrap gap-6 text-sm">
                 <span>Aportado: <strong>${simResult.total_contributed.toLocaleString()}</strong></span>
                 <span>Crecimiento estimado: <strong>${simResult.estimated_growth.toLocaleString()}</strong></span>
                 <span className="text-emerald-400">Saldo final: <strong>${simResult.final_balance.toLocaleString()}</strong></span>
               </div>
+
+              <div className="h-72 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={simResult.projection}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                    <XAxis dataKey="year" stroke="#94a3b8" />
+                    <YAxis stroke="#94a3b8" tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155" }}
+                      formatter={(value) => `$${Number(value).toLocaleString()}`}
+                    />
+                    <Legend />
+                    <Area
+                      type="monotone"
+                      dataKey="contributed"
+                      stackId="1"
+                      stroke="#38bdf8"
+                      fill="#0284c7"
+                      fillOpacity={0.35}
+                      name="Aportado"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="estimated_growth"
+                      stackId="1"
+                      stroke="#34d399"
+                      fill="#10b981"
+                      fillOpacity={0.45}
+                      name="Crecimiento estimado"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+
               <p className="text-xs text-slate-400">{simResult.disclaimer}</p>
             </div>
           )}

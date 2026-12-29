@@ -6,7 +6,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-load_dotenv("backend/.env")
+from pathlib import Path
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 app = FastAPI(title="INVESTIA API", version="0.2.0")
 
